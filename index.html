@@ -558,7 +558,8 @@
   #stage.phone #walkstage .wspop{width:min(236px,70vw);padding:9px 11px 8px}
   @media (max-height:520px) and (orientation:landscape){#stage.phone #walkstage .wspop{width:min(380px,46vw)}}
   #stage.on #stagebody #walkstage .wspop,#stage.on #stagebody #walkstage .wspop *{touch-action:pan-y}
-  #walkstage .wspop{overflow-y:auto;overscroll-behavior:contain}
+  #walkstage .wspop{overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+  #walkstage .wspop{transition:opacity .4s ease}
   /* v0.61: a card that fits shows its tail outside the box; only a card that is too tall scrolls */
   #walkstage .wspop.fits:not(.min){overflow:visible}
   #stage.phone #walkstage .wspop p{font-size:.76rem;line-height:1.42}
@@ -703,6 +704,7 @@
   select.certsel:focus{outline:2px solid rgba(47,87,71,.35);border-color:var(--accent)}
   .bgtag{margin-left:6px}
   .gedline{font-size:.92rem;color:var(--dim)}
+  #notables .phset.nl{justify-content:flex-start;margin:10px 0 12px}
 </style>
 </head>
 <body>
@@ -3359,9 +3361,9 @@ function showStep(){
   let h='<div class="stepcard">';
   h+='<div class="steptop"><span class="stepn">Step '+(JI+1)+' of '+J.steps.length+'</span>'
     +'<span class="stepyr">'+st.yr+'</span></div>';
-  h+='<h4>'+st.t+'</h4><p>'+st.b+'</p>';
+  h+='<div class="stepbody"><h4>'+st.t+'</h4><p>'+st.b+'</p>';
   if(who) h+='<div class="stepwho">'+who+'</div>';
-  h+='<div class="stepbar">';
+  h+='</div><div class="stepbar">';
   J.steps.forEach((s,i)=>h+='<span class="pip'+(i===JI?' on':'')+(i<JI?' done':'')+'" data-j="'+i+'"></span>');
   h+='</div>';
   h+='<div class="btnrow" style="margin:14px 0 0">'
@@ -3378,7 +3380,21 @@ function showStep(){
     document.querySelectorAll('#lines button').forEach(x=>x.classList.remove('primary'));
     drawMap(document.querySelector('#maptabs button.primary').dataset.m);};
   el.querySelectorAll('.pip').forEach(p=>p.onclick=()=>{JI=+p.dataset.j;showStep();});
+  fixStepH(el,J);
 }
+/* v0.113 (B, 1 Jan 2027): every step card of a journey is the height of its longest step,
+   so Back and Next stay in the same place while clicking through */
+function stepBodyHTML(s){ const who=(s.who||[]).filter(k=>P[k]).map(k=>'<a class="plink">'+P[k].n.replace(/&amp;/g,'&')+'</a>').join(' &middot; ');
+  return '<h4>'+s.t+'</h4><p>'+s.b+'</p>'+(who?'<div class="stepwho">'+who+'</div>':''); }
+function fixStepH(el,J){ const body=el&&el.querySelector('.stepbody'); if(!body||!J) return; const w=body.clientWidth; if(!w) return;
+  const key=JL+'|'+w+'|'+(window.VIEWER||'')+'|'+J.steps.map(s=>s.t).join('/');
+  if(fixStepH.k!==key){ const t=document.createElement('div'); t.className='stepbody';
+    t.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;width:'+w+'px;min-height:0';
+    body.parentNode.appendChild(t); let m=0; J.steps.forEach(s=>{ t.innerHTML=stepBodyHTML(s); m=Math.max(m,t.offsetHeight); });
+    t.remove(); fixStepH.k=key; fixStepH.h=m; }
+  body.style.minHeight=fixStepH.h+'px'; }
+window.addEventListener('resize',()=>{ clearTimeout(fixStepH.t); fixStepH.t=setTimeout(()=>{ const el=document.getElementById('step');
+  if(typeof JL!=='undefined'&&JL&&JOURNEYS[JL]&&el&&el.innerHTML) fixStepH(el,JOURNEYS[JL]); },150); });
 (function(){
   const bar=document.getElementById('lines');
   bar.innerHTML=Object.keys(JOURNEYS).map(k=>
@@ -3729,6 +3745,7 @@ drawMap('us');
     J.steps.forEach((x,i)=>h+='<span class="pip'+(i===JI?' on':'')+(i<JI?' done':'')+'" data-j="'+i+'"></span>');
     h+='</div>';
     pop.innerHTML=h; pop.style.display='block';
+    popHeight(pop,J);
     pop.querySelectorAll('.pip').forEach(p=>p.onclick=()=>{ stopPlay(); JI=+p.dataset.j; walkRender(); walkTools(); });
     if(typeof linkNames==='function'){ try{ linkNames(pop); }catch(e){} }
     /* linkNames has just made links of the names in the prose; drop them from the
@@ -3744,6 +3761,19 @@ drawMap('us');
     pop.querySelectorAll('.plink').forEach(a=>a.onclick=()=>{ const k=a.dataset.k; if(k&&P[k]) open(k); });
   }
 
+  /* v0.113 (B, 1 Jan 2027): the card is one height for the whole journey, the height of its longest step */
+  function popHeight(pop,J){ const host=wsmap(); if(!host||!J) return; const w=pop.offsetWidth; if(!w) return;
+    const H=host.clientHeight||700, key=JL+'|'+w+'|'+H+'|'+(window.VIEWER||'')+'|'+J.steps.map(s=>s.t).join('/');
+    if(popHeight.k!==key){ const t=document.createElement('div'); t.className='wspop';
+      t.style.cssText='display:block;visibility:hidden;position:absolute;left:-9999px;top:0;height:auto;max-height:none;opacity:0;width:'+w+'px';
+      host.appendChild(t); let m=0;
+      J.steps.forEach((x,i)=>{ const who=(x.who||[]).filter(k=>P[k]).map(k=>'<a class="plink">'+P[k].n.replace(/&amp;/g,'&')+'</a>').join(' &middot; ');
+        t.innerHTML='<div class="wshead"><span class="wsn">'+(i+1)+' / '+J.steps.length+'</span><span class="wsyr">'+x.yr+'</span></div>'
+          +'<h4>'+x.t+'</h4><p>'+x.b+'</p>'+(who?'<div class="wswho">'+who+'</div>':'')+'<div class="wsbar">'+J.steps.map(()=>'<span class="pip"></span>').join('')+'</div>';
+        m=Math.max(m,t.offsetHeight); });
+      t.remove(); popHeight.k=key; popHeight.h=m; }
+    const lb=ws.classList.contains('cine')?H*0.07:0;
+    pop.style.height=Math.min(popHeight.h,Math.max(120,H-2*lb-20))+'px'; }
   /* the card sits beside the place it is talking about, and never off the screen */
   /* v0.35: on a phone the story is a panel along the bottom; the map is fitted into the
      space above it, a sideways swipe steps the story, and the handle folds it away */
@@ -3787,7 +3817,7 @@ drawMap('us');
     const X=p=>p.x+(p.ox||0), Y=p=>p.y+(p.oy||0);
     const ar=W/H, base=fitBox([d],M,ar,host), s0=W/(base[2]*1.9);
     const upright=H>W*1.05||W<pw*1.75+120;
-    const sides=upright?['below','above']:['right','left','below','above'];
+    const sides=upright?['below']:['left'];        /* v0.113: the card keeps one place; the map moves */
     let best=null;
     const tries=o?[[1,true],[0.74,true],[0.55,true],[0.4,true],[1,false],[0.74,false],[0.55,false]]
                  :[[1,false],[0.74,false],[0.55,false],[0.4,false]];
@@ -3807,14 +3837,15 @@ drawMap('us');
         /* the group sits in the middle of the open area; on a wide screen the bubble sits close
            beside the arrival rather than out at the edge */
         let ax=(ox0+ox1)/2-(x0+x1)/2, ay=(oy0+oy1)/2-(y0+y1)/2;
-        if(side==='right'||side==='left'){
+        if(side==='left'){ bx=mg; by=top+Math.max(0,(bot-top-ph)/2); }
+        else if(side==='right'||side==='left'){
           const gw=(x1-x0)+gap+pw, gx=(W-gw)/2;
           ax=side==='right'?gx-x0:W-gx-x1;
           ax=Math.max(ox0-x0,Math.min(ox1-x1,ax));
           bx=side==='right'?ax+x1+gap-8:ax+x0-gap+8-pw;
           by=Math.max(top,Math.min(bot-ph,ay-ph*0.4));
         } else {
-          bx=Math.max(mg,Math.min(W-mg-pw,ax-pw/2));
+          bx=Math.max(mg,(W-pw)/2);                      /* v0.113: centred along the bottom, always */
           by=side==='below'?bot-ph:top;
           if(side==='below'&&!upright) by=Math.min(bot-ph,ay+y1+gap);
           if(side==='above'&&!upright) by=Math.max(top,ay+y0-gap-ph);
@@ -3834,10 +3865,7 @@ drawMap('us');
     });
     if(!best) return null;
     const b=best;
-    b.tail=b.side==='right'?'l':b.side==='left'?'r':b.side==='below'?'t':'b';
-    const along=(b.side==='right'||b.side==='left')?(b.ay-b.top)/b.ph:(b.ax-b.left)/b.pw;
-    b.tp=Math.max(0.12,Math.min(0.88,along));
-    if(along<0.06||along>0.94) b.tail='n';
+    b.tail='n'; b.tp=0.5;                          /* v0.113: a card in a fixed place points at nothing */
     return b;
   }
   function placePopup(){
@@ -3845,7 +3873,9 @@ drawMap('us');
     if(!pop||!host||pop.style.display==='none') return;
     const c=COMP&&COMP.key===JL+':'+JI?COMP:null;
     if(!c){ const W=host.clientWidth||1200, H=host.clientHeight||700, pw=pop.offsetWidth||270, ph=pop.offsetHeight||190;
-      pop.dataset.tail='n'; pop.style.left=Math.max(12,(W-pw)/2)+'px'; pop.style.top=Math.max(12,H-ph-H*0.07-12)+'px'; popFits(pop); return; }
+      const up=H>W*1.05||W<pw*1.75+120;
+      pop.dataset.tail='n'; pop.style.left=(up?Math.max(12,(W-pw)/2):12)+'px';
+      pop.style.top=(up?Math.max(12,H-ph-(ws.classList.contains('cine')?H*0.07:0)-10):Math.max(12,(H-ph)/2))+'px'; popFits(pop); return; }
     pop.dataset.tail=c.tail; pop.style.setProperty('--tp',(c.tp*100).toFixed(1)+'%');
     pop.style.left=c.left+'px'; pop.style.top=c.top+'px'; popFits(pop);
   }
@@ -4429,6 +4459,21 @@ const EPICSTORY=[{"id": "westberg", "anchor": ["wfather"], "steps": [{"map": "no
     if(window.__renderPeople) window.__renderPeople(); };
   apply(); sync();
   document.querySelectorAll('select.certsel').forEach(function(s){ s.addEventListener('change',function(){ window.__cert(s.value); }); });
+})();
+</script>
+<script>
+/* Notable Lives: each life's portrait photos, one figure each, at the people-photo sizes, with caption and credit */
+(function(){
+  var NOTK=[['Dr. Halvor Westberg',['halvor']],['Fred H. Westberg',['wfather']],['Mary Westberg Scott',['maryscott']],
+    ['The Nelsons and Strandes',['g5dor','g5til','g6hal','g6hal_w','g6str','g6str_w']],['Judson H. Sober',['sob6']],
+    ['Torsten Larsen',['g7skir']],['Harold Scott Shafer',['hsbro']]];
+  document.querySelectorAll('#notables .card').forEach(function(c){ var h=c.querySelector('h2'); if(!h) return;
+    var t=h.textContent.replace(/\s+/g,' ').trim(), m=NOTK.filter(function(x){ return t.indexOf(x[0])===0; })[0]; if(!m) return;
+    var ks=m[1].filter(function(k){ return P[k]; }), seen={}, ph=[];
+    ks.forEach(function(k){ DOCS.forEach(function(d){ if(d.img&&d.ppl&&d.por&&d.por.indexOf(k)>=0&&!seen[d.id]){ seen[d.id]=1; ph.push(d); } }); });
+    if(!ph.length) return;
+    var box=document.createElement('div'); box.className='phset nl'; box.innerHTML=ph.map(photoFig).join('');
+    var after=c.querySelector('.note')||h; after.parentNode.insertBefore(box,after.nextSibling); });
 })();
 </script>
 </body>
