@@ -705,6 +705,8 @@
   .bgtag{margin-left:6px}
   .gedline{font-size:.92rem;color:var(--dim)}
   #notables .phset.nl{justify-content:flex-start;margin:10px 0 12px}
+  #detail .memadd{margin:2px 0 14px;font-size:.92rem}
+  #uprightpan{position:absolute;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:var(--paper,#f3efe6);color:var(--ink,#2a2118);font-size:1.1rem;line-height:1.5}
 </style>
 </head>
 <body>
@@ -3004,9 +3006,11 @@ function dossier(k){
   /* v0.110: Family memories, quoted word for word from the For Family form and credited;
      family recollection, never counted as proof */
   if(p.mem&&p.mem.length){
-    h+='<div class="seg">Family memories</div>';
+    h+='<div class="seg">Family Memories</div>';
     p.mem.forEach(m=>{ h+='<blockquote class="mem">'+m.q.map(t=>'<p>'+t+'</p>').join('')+'</blockquote>'
       +'<p class="memby">&mdash; '+m.by+'. Family recollection, quoted as written; it is not counted as proof.</p>'; });
+    if(window.__MEMFORM){ var nm=p.cls==='living'?p.n:(p.n.replace(/^(Dr|Mr|Mrs|Rev)\.\s+/,'').split(/[\s,]/)[0]);
+      h+='<p class="memadd"><a href="'+window.__MEMFORM+'" target="_blank" rel="noopener">Have a memory of '+nm+'? Share it on the family form.</a></p>'; }
   }
   if(p.vitals){h+='<div class="seg">Vitals</div><dl>';p.vitals.forEach(([a,b])=>h+='<dt>'+a+'</dt><dd>'+b+'</dd>');h+='</dl>';}
   if(p.bio && p.note) h+='<p class="note" style="margin-top:14px">'+p.note+'</p>';
@@ -4483,6 +4487,56 @@ const EPICSTORY=[{"id": "westberg", "anchor": ["wfather"], "steps": [{"map": "no
     if(!ph.length) return;
     var box=document.createElement('div'); box.className='phset nl'; box.innerHTML=ph.map(photoFig).join('');
     var after=c.querySelector('.note')||h; after.parentNode.insertBefore(box,after.nextSibling); });
+})();
+</script>
+<script>
+window.__MEMFORM="https://docs.google.com/forms/d/e/1FAIpQLSfRN9OjFWvPsf5DwMrTaEFpGRScnSelg9uvrWOjylFPZv7_Xw/viewform";
+/* Title Case for the site's main titles: tabs, page and section headings, card section headers, journey names
+   and journey step titles. Short articles, conjunctions and prepositions stay lower case unless they come first
+   or after a colon; words already capitalized, names and anything inside quotation marks are left as written. */
+(function(){
+  var MINOR={a:1,an:1,the:1,and:1,but:1,or:1,nor:1,'for':1,so:1,yet:1,as:1,at:1,by:1,'in':1,of:1,on:1,to:1,up:1,via:1,per:1,vs:1,off:1,
+             'n\u00e9e':1,de:1,van:1,von:1,du:1,la:1,le:1,der:1,af:1};
+  function tcText(s,st){ return s.replace(/([\u201c"])|([\u201d])|([:\u2014\u2013]|\s[-&]\s)|([A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f\u2019']*)/g,function(m,oq,cq,brk,w){
+      if(oq){ st.q++; return m; } if(cq){ st.q=Math.max(0,st.q-1); return m; }
+      if(brk){ if(brk.trim()!=='&') st.first=true; return m; }
+      var f=st.first; st.first=false; if(st.q) return m;
+      var c=w.charAt(0); if(c!==c.toLowerCase()) return w;
+      if(!f && MINOR[w]) return w;
+      return c.toUpperCase()+w.slice(1); }); }
+  function skip(n){ for(var e=n.parentNode;e&&e.nodeType===1;e=e.parentNode){ if(e.__tcRoot) return false;
+      var k=' '+(e.className&&e.className.baseVal===undefined?e.className:'')+' ';
+      if(/ (pill|n|lvtag|cnt) /.test(k)) return true; } return false; }
+  function tcEl(el){ el.__tcRoot=1; var st={first:true,q:0};
+    var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), n, list=[]; while((n=tw.nextNode())) list.push(n);
+    list.forEach(function(t){ if(skip(t)) return; var v=tcText(t.nodeValue,st); if(v!==t.nodeValue) t.nodeValue=v; });
+    delete el.__tcRoot; }
+  var SEL='nav button,main section>h2,#notables h2,section>h2:not([style]),h3,.seg,#lines button,#stage .sbtn,#stage select option,#stagemenupanel button,#wspop h4,#step h4,.stepcard h4,#detail .seg';
+  function run(root){ (root.querySelectorAll?root:document).querySelectorAll(SEL).forEach(function(el){
+      if(el.closest&&el.closest('.dhead,.doc,.dcard,.pdocs,.lb')) return; tcEl(el); }); }
+  window.__titleCase=tcText;
+  var busy=false, mo=new MutationObserver(function(){ if(busy) return; busy=true; try{ run(document); }finally{ busy=false; } });
+  function go(){ run(document); mo.observe(document.body,{childList:true,subtree:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+/* phones held sideways: the full-screen tree and walk ask to be turned upright */
+(function(){
+  var mq=window.matchMedia&&window.matchMedia('(pointer:coarse) and (orientation:landscape) and (max-height:500px)');
+  if(!mq) return;
+  function st(){ return document.getElementById('stage'); }
+  function mode(){ var s=st(); if(!s||!s.classList.contains('on')) return null;
+    return document.getElementById('walkstage')&&s.contains(document.getElementById('walkstage'))?'walk':(s.querySelector('.gens')?'tree':null); }
+  function sync(){ var s=st(); if(!s) return; var m=mode(), pan=document.getElementById('uprightpan');
+    if(mq.matches&&m){ if(!pan){ pan=document.createElement('div'); pan.id='uprightpan'; s.appendChild(pan); }
+        pan.textContent='Turn your phone upright to view the '+(m==='walk'?'journey':'tree')+'.';
+        var b=[].slice.call(s.querySelectorAll('button')).filter(function(x){ return /\u275a|Pause/.test(x.textContent); })[0]; if(b) b.click(); }
+    else if(pan) pan.remove(); }
+  function lock(){ try{ if(screen.orientation&&screen.orientation.lock&&window.matchMedia('(pointer:coarse) and (max-width:950px) and (max-height:950px)').matches)
+      screen.orientation.lock('portrait').catch(function(){}); }catch(e){} }
+  if(mq.addEventListener) mq.addEventListener('change',sync); else if(mq.addListener) mq.addListener(sync);
+  window.addEventListener('resize',sync);
+  function watch(){ var s=st(); if(!s) return; new MutationObserver(function(){ if(s.classList.contains('on')) lock(); sync(); }).observe(s,{attributes:true,attributeFilter:['class']}); sync(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',watch); else watch();
 })();
 </script>
 </body>
