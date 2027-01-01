@@ -220,7 +220,7 @@
   .ph figcaption{margin-top:6px;font-size:.78rem;line-height:1.35;text-align:center;color:var(--dim)}
   .ph-p figcaption{width:200px} .ph-l figcaption{width:330px}
   .ph .pt{display:block;font-style:italic}
-  .ph .credit,.pdoc .cr{display:block;font-family:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;font-size:.64rem;color:var(--dim);overflow-wrap:anywhere}
+  .ph .credit,.pdoc .cr{display:block;font-family:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;font-size:.7rem;color:var(--dim);overflow-wrap:anywhere}
   .pdoc .cr{padding:0 9px 8px;line-height:1.35}
   blockquote.mem{margin:8px 0 4px;padding:4px 16px;border-left:3px solid var(--rule);font-style:italic}
   p.memby{margin:4px 0 14px;font-size:.82rem;color:var(--dim)}
@@ -698,6 +698,11 @@
   .fambtn{display:inline-block;padding:11px 18px;min-height:44px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
   .fambtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   @media (max-width:700px){ .famform iframe{height:780px} }
+  .certlab{display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}
+  select.certsel{font:inherit;font-size:16px;color:var(--ink);background:#fffefb;border:1px solid var(--rule);border-radius:2px;padding:6px 8px;min-height:44px}
+  select.certsel:focus{outline:2px solid rgba(47,87,71,.35);border-color:var(--accent)}
+  .bgtag{margin-left:6px}
+  .gedline{font-size:.92rem;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -795,7 +800,7 @@
 <section id="people">
   <h2>People</h2>
   <p class="lede">Everyone in the family tree, from the present generation back to the oldest ancestors known. Choose a name to read their story.</p>
-  <div class="viewasrow left"><label>Viewing as <select class="viewas" aria-label="Viewing as"></select></label><span class="viewasnote"></span></div>
+  <div class="viewasrow left"><label>Viewing as <select class="viewas" aria-label="Viewing as"></select></label><label class="certlab">Showing <select class="certsel" aria-label="Which people to show"><option value="proven">Proven only</option><option value="prob">Proven and probable</option><option value="all">Everyone, best guesses too</option></select></label><span class="viewasnote"></span></div>
   <div class="docsearch"><input autocomplete="off" id="pq" placeholder="Find a person &mdash; try Westberg, Nelson, Ohio&hellip;" spellcheck="false" type="search"><span id="pcount"></span></div>
   <div id="peoplelist"></div>
 </section>
@@ -806,6 +811,7 @@
 <h2>Family Tree</h2>
   <p class="lede">Every person has a box of their own, and lines run left from each person to their parents. Choose anyone to open their page. Hover or tap to light up a family line; brothers, sisters and cousins sit smaller behind the main line, and choosing one of them makes their branch the main tree.</p>
   <p class="treehint">The tree comes three ways: the whole family, the father&rsquo;s side and the mother&rsquo;s side. Open it full screen to drag it about and zoom with the mouse wheel or a two-finger pinch.</p>
+<div class="viewasrow left"><label class="certlab">Showing <select class="certsel" aria-label="Which people to show"><option value="proven">Proven only</option><option value="prob">Proven and probable</option><option value="all">Everyone, best guesses too</option></select></label></div>
 <div class="fsrow" id="treeviews"></div>
 <div class="fsrow"><button class="sbtn" id="opentree">⛶  Open the tree full screen</button>
 <span class="note" style="margin:0">Full screen lets you drag the tree about, and switch between the whole tree and each side of the family.</span></div>
@@ -814,7 +820,7 @@
 <div class="legend">
     <span><i style="color:var(--proven)"></i>Proven by records</span>
     <span><i style="color:var(--probable);border-top-style:dashed"></i>Probable</span>
-    <span><i style="color:var(--dim);border-top-style:dotted"></i>Family tradition</span>
+    <span><i style="color:var(--dim);border-top-style:dotted"></i>Reported, a best guess</span>
     <span><i style="color:var(--living)"></i>Living relative</span>
     <span><i style="color:var(--gap);border-top-style:dashed"></i>Not yet found</span>
     <span><i style="color:var(--dim);opacity:.5"></i>Side family, behind the main line</span>
@@ -829,7 +835,7 @@
 <div class="fsrow"><button class="sbtn" id="openwalk">▷  Open the walk full screen</button>
 <span class="note" style="margin:0">Full screen gives you a player: the map follows the story, the arrow buttons step through it, and the wheel or a pinch zooms the map.</span></div>
 <div id="playwrap">
-<div class="viewasrow left"><label>Viewing as <select class="viewas" aria-label="Viewing as"></select></label><span class="viewasnote"></span></div>
+<div class="viewasrow left"><label>Viewing as <select class="viewas" aria-label="Viewing as"></select></label><label class="certlab">Showing <select class="certsel" aria-label="Which people to show"><option value="proven">Proven only</option><option value="prob">Proven and probable</option><option value="all">Everyone, best guesses too</option></select></label><span class="viewasnote"></span></div>
 <div class="btnrow" id="lines" style="margin:4px 0 0"></div>
 <div id="step"></div>
 <div class="btnrow" id="maptabs" style="margin:16px 0 14px">
@@ -1889,6 +1895,7 @@
 <section id="archive">
 <h2>Documents</h2>
 <p class="lede">The records behind the family story: census sheets, parish registers, certificates, gravestones and newspaper notices, grouped by the kind of record. Narrow them by family line, country or person, or search for a name, place or year. Choose any image to look closer; each one gives the archive that holds the original.</p>
+<p class="gedline">The whole tree can also be downloaded as a <a href="westberg-sober-family.ged" download>GEDCOM file</a>, the standard format that Ancestry, FamilySearch and most family-tree programs can import. Living relatives appear in it as they do here, by initial only, with no dates.</p>
 <div class="docsearch">
 <input autocomplete="off" id="dq" placeholder="Search the documents — try Sober, Nebraska, marriage, 1950, census…" spellcheck="false" type="search"/>
 <span id="dcount"></span>
@@ -2245,7 +2252,20 @@ const VIEWS={
   pat:{lab:'Father\u2019s side', set:null}
 };
 let VIEW='all';
-function viewSet(){ const v=VIEWS[VIEW]; return v?v.set:null; }
+var CERT=(function(){ try{ var v=localStorage.getItem('westbergCert'); return /^(proven|prob|all)$/.test(v)?v:'prob'; }catch(e){ return 'prob'; } })();
+var CERTC={};
+function certBase(k){ var p=P[k]; if(!p) return false; if(CERT==='all') return true;
+  if(p.cls==='living'||p.cls==='proven'||p.cls==='gap') return true; return CERT==='prob'&&p.cls==='probable'; }
+/* everyone who can be reached from the home person through people shown at this level, so no branch floats loose */
+function certSet(){ if(CERT==='all') return null; var key=CERT+'|'+HOME; if(CERTC[key]) return CERTC[key];
+  var s=new Set(), st=[HOME];
+  while(st.length){ var c=st.pop(); if(s.has(c)||!certBase(c)) continue; s.add(c);
+    (TREE[c]?TREE[c].par:[]).forEach(function(x){ st.push(x); }); (KIDS[c]||[]).forEach(function(x){ st.push(x); }); }
+  CERTC[key]=s; return s; }
+function certOK(k){ var c=certSet(); return !c||c.has(k); }
+function viewSet(){ const v=VIEWS[VIEW], a=v?v.set:null, c=certSet(); if(!c) return a; if(!a) return c;
+  const key='x|'+VIEW+'|'+CERT+'|'+HOME, m=CERTC[key]; if(m&&m.src===a) return m.s;
+  const s=new Set([...a].filter(k=>c.has(k))); CERTC[key]={src:a,s:s}; return s; }
 function shown(k){ const st=viewSet(); return !st || st.has(k); }
 function vis(g){ const st=viewSet(); return st?ORDER[g].filter(k=>st.has(k)):ORDER[g]; }
 function visGens(){ return GENS.filter(g=>vis(g).length); }
@@ -2591,11 +2611,25 @@ function porMore(d,k){ return k?DOCS.filter(x=>x!==d&&x.por&&x.por.indexOf(k)>=0
    photos and another for landscape ones, with its own caption and its own credit, so a caption
    can never sit under the wrong picture. */
 function creditOf(d){ return d.cite||d.repo||''; }
+/* v0.111 (B, 1 Jan 2027): on cards and in the full bios a short credit only ("Shared by B. Westberg",
+   "From FamilySearch", "Grand Forks Evening Times, 1912"); the full citation stays in the Documents library */
+function creditShort(d){ const r=(d.repo||'').replace(/<[^>]+>/g,''), c=(d.cite||'').replace(/<[^>]+>/g,'');
+  const yr=((d.dt||'').match(/\b(1[5-9]\d\d|20\d\d)\b/)||[])[1]||'';
+  const who=c.match(/(?:shared by|photograph added (?:\d+ \w+ \d{4} )?by|uploaded by)\s+(.+?)(?:\s+through\b|,|;|\s+\(|$)/i);
+  if(/^Family collection/i.test(r)) return 'Shared by '+(who?who[1].replace(/\.$/,''):'the family');
+  let base=r.replace(/,?\s*memorials? [\d ,and]+.*$/i,'').replace(/\s*\([^)]*\)/g,'').trim();
+  const via=base.match(/,?\s*via\s+(.+)$/i); if(via) base=via[1];
+  if(/^(United States|England|Washington|Wisconsin|Nebraska|Colorado|California|New York|Massachusetts)\b/.test(base)&&/FamilySearch/.test(c)) base='FamilySearch';
+  if(/newspaper|obituary/i.test(d.typ||'')&&c){ const paper=c.split(/,/)[0];
+    if(paper.length<60&&!/^[\u201c&"]|^(Newspaper|Obituary)|FamilySearch|Find a Grave|Library of Congress|Collection/i.test(paper))
+      return paper+(yr?', '+yr:''); }
+  if(d.typ==='Photograph'&&who&&!/not shown/.test(c)) return 'Shared by '+who[1].replace(/\.$/,'')+' on '+base;
+  return 'From '+base; }
 function photoFig(d){ const alt=d.t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;');
   return '<figure class="ph '+(d.ori==='l'?'ph-l':'ph-p')+'" data-fig="'+d.id+'"><div class="phf" data-doc="'+d.id+'" data-v="full">'
     +'<img decoding="async" referrerpolicy="no-referrer" src="'+(d.th||d.img)+'" alt="'+alt+'"></div>'
-    +'<figcaption><span class="pt">'+d.t+(d.dt?' &middot; '+d.dt:'')+'</span>'
-    +'<span class="credit">Photo: '+creditOf(d)+'</span></figcaption></figure>'; }
+    +'<figcaption><span class="pt">'+d.t+(d.dt?', '+d.dt:'')+'.</span>'
+    +'<span class="credit">'+creditShort(d)+'.</span></figcaption></figure>'; }
 function porBlock(d,k){ return '<div class="phset top">'+[d].concat(porMore(d,k)).map(photoFig).join('')+'</div>'; }
 function isPpl(d){ return !!(d.ppl&&d.img); }
 function isCensus(d){ return !!(d.img&&/census/i.test(d.typ||'')); }
@@ -2887,15 +2921,15 @@ document.getElementById('dfclear').addEventListener('click',function(){dq.value=
 renderDocs();
 
 const PILL={Proven:'proven',Probable:'probable',Living:'living','Brick wall':'spec',Reported:'unknown','Not reached':'spec','Not yet found':'gap'};
-function pillOf(p){return '<span class="pill c-'+(PILL[p.conf]||PILL[String(p.conf).split(/\s+\u2014\s+/)[0]]||'unknown')+'">'+p.conf+'</span>';}
+function pillOf(p){return '<span class="pill c-'+(PILL[p.conf]||PILL[String(p.conf).split(/\s+\u2014\s+/)[0]]||'unknown')+'">'+p.conf+(p.conf==='Reported'?' &middot; best guess':'')+'</span>';}
 function leadOf(b){const m=b.match(/<p>[\s\S]*?<\/p>/);return m?m[0]:b;}
 function paras(b){return (b.match(/<p>/g)||[]).length;}
 function docCard(d){
   if(d.img) return '<div class="pdoc"><div class="frame" data-doc="'+d.id+'" data-v="full">'
     +'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.closest(\'.pdoc\').classList.add(\'failed\')" src="'+(d.th||d.img)+'" alt=""></div>'
-    +vChoice(d)+'<div class="t">'+d.t+'</div><div class="cr">Source: '+creditOf(d)+'</div></div>';
+    +vChoice(d)+'<div class="t">'+d.t+'</div><div class="cr">'+creditShort(d)+'.</div></div>';
   return '<div class="pdoc link"'+(d.url?' onclick="window.open(\''+d.url+'\',\'_blank\')"':'')
-    +'><div class="t" style="padding:14px 10px"><strong>'+d.t+'</strong><br>'+d.repo+(d.url?'<br>open &rarr;':'')+'</div><div class="cr">Source: '+creditOf(d)+'</div></div>';
+    +'><div class="t" style="padding:14px 10px"><strong>'+d.t+'</strong><br>'+d.repo+(d.url?'<br>open &rarr;':'')+'</div><div class="cr">'+creditShort(d)+'.</div></div>';
 }
 
 /* The card people meet from the tree: who this is, the opening of the story,
@@ -4158,7 +4192,7 @@ drawMap('us');
   function renderPeople(){
     var q=(document.getElementById('pq').value||'').toLowerCase().trim(), host=document.getElementById('peoplelist'), h='', n=0;
     [1,2,3,4,5,6,7,8,9,10,0].forEach(function(g){
-      var ks=named.filter(function(k){ return P[k].gen===g; });
+      var ks=named.filter(function(k){ return P[k].gen===g&&certOK(k); });
       if(q) ks=ks.filter(function(k){ var p=P[k]; return (plain(p.n)+' '+plain(p.rel)+' '+plain(Array.isArray(p.sh)?p.sh.join(' '):p.sh)).toLowerCase().indexOf(q)>=0; });
       if(!ks.length) return;
       ks.sort(function(a,b){ return sortKey(a)<sortKey(b)?-1:1; });
@@ -4167,7 +4201,7 @@ drawMap('us');
         var pd=(p.cls!=='living'&&typeof porFor==='function')?porFor(k):null;
         return '<button class="prow" data-k="'+k+'">'
           +(pd?'<span class="pthumb has"><img loading="lazy" decoding="async" src="'+((typeof FACES!=='undefined'&&FACES[k])||pd.th||pd.img)+'" alt=""></span>':'<span class="pthumb"></span>')
-          +'<span class="ptxt"><b>'+p.n+(p.cls==='living'?'<i class="lvtag">living</i>':'')+'</b><small>'
+          +'<span class="ptxt"><b>'+p.n+(p.cls==='living'?'<i class="lvtag">living</i>':'')+(p.cls==='unknown'?'<i class="lvtag bgtag">best guess</i>':'')+'</b><small>'
           +p.rel+(y?' &middot; '+y:'')+'</small></span></button>'; }).join('')+'</div>';
     });
     host.innerHTML=h||'<p class="lede">No one in the family matches that.</p>';
@@ -4339,6 +4373,27 @@ const EPICSTORY=[{"id": "westberg", "anchor": ["wfather"], "steps": [{"map": "no
   setViewer(saved, saved==='lv01');
 })();
 
+</script>
+<script>
+/* certainty switch (B, 1 Jan 2027): journeys drop steps whose new people are all hidden at this level */
+(function(){
+  var FULL={}; Object.keys(JOURNEYS).forEach(function(k){ FULL[k]=JOURNEYS[k].steps.slice(); });
+  function apply(){ var c=certSet();
+    Object.keys(FULL).forEach(function(k){ var seen=new Set(), out=[];
+      FULL[k].forEach(function(st,i){ var who=(st.who||[]).filter(function(x){ return P[x]; });
+        var intro=who.filter(function(x){ return !seen.has(x); }); who.forEach(function(x){ seen.add(x); });
+        if(i===0||!c||!intro.length||intro.some(function(x){ return c.has(x); })) out.push(st); });
+      var a=JOURNEYS[k].steps; a.length=0; out.forEach(function(s){ a.push(s); }); }); }
+  function sync(){ document.querySelectorAll('select.certsel').forEach(function(s){ s.value=CERT; }); }
+  window.__cert=function(v){ if(!/^(proven|prob|all)$/.test(v)) return; CERT=v; CERTC={};
+    try{ localStorage.setItem('westbergCert',v); }catch(e){}
+    apply(); sync();
+    try{ if(JL&&JOURNEYS[JL]){ JI=Math.min(JI,JOURNEYS[JL].steps.length-1); if(document.getElementById('step').innerHTML) showStep(); } }catch(e){}
+    try{ var tr=document.getElementById('tree'); if(tr&&tr.classList.contains('on')){ layout(); if(typeof centrePage==='function') centrePage(); } }catch(e){}
+    if(window.__renderPeople) window.__renderPeople(); };
+  apply(); sync();
+  document.querySelectorAll('select.certsel').forEach(function(s){ s.addEventListener('change',function(){ window.__cert(s.value); }); });
+})();
 </script>
 </body>
 </html>
