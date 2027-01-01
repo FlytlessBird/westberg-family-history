@@ -2282,8 +2282,8 @@ const ORDER={
   10:['g10devol']
 };
 const HEADS={0:'Nieces &amp; Nephews',1:'You, Siblings &amp; Cousins',2:'Parents, Aunts &amp; Uncles',3:'Grandparents &amp; Great-Aunts',
-  4:'Great-grandparents',5:'2&times;Great-grandparents',6:'3&times;Great-grandparents',
-  7:'4&times;Great-grandparents',8:'5&times;Great-grandparents',9:'6&times;Great-grandparents',10:'7&times;Great-grandparents'};
+  4:'Great-Grandparents',5:'2&times;Great-Grandparents',6:'3&times;Great-Grandparents',
+  7:'4&times;Great-Grandparents',8:'5&times;Great-Grandparents',9:'6&times;Great-Grandparents',10:'7&times;Great-Grandparents'};
 
 const KIDS={};                                  /* parent key -> [child keys] */
 Object.keys(TREE).forEach(k=>TREE[k].par.forEach(p=>{(KIDS[p]=KIDS[p]||[]).push(k);}));
@@ -4467,8 +4467,8 @@ const EPICSTORY=[{"id": "westberg", "anchor": ["wfather"], "steps": [{"map": "no
     steps.push(lastStep(v));
     return steps;
   }
-  function headFor(d){ return d===0?'Your Generation':d===1?'Parents &amp; Their Siblings':d===2?'Grandparents':d===3?'Great-grandparents'
-      :d>3?(d-2)+'&times;Great-grandparents':d===-1?'Children &amp; Nieces':'Grandchildren'; }
+  function headFor(d){ return d===0?'Your Generation':d===1?'Parents &amp; Their Siblings':d===2?'Grandparents':d===3?'Great-Grandparents'
+      :d>3?(d-2)+'&times;Great-Grandparents':d===-1?'Children &amp; Nieces':'Grandchildren'; }
   function label(k){ if(k==='lv01') return 'B. Westberg, who compiled it';
     var r=plain(ORIGREL[k]).replace(/\s*\(.*$/,'')||core('lv01',k)||''; return plain(P[k].n)+(r?' \u2014 B.\u2019s '+r.toLowerCase():''); }
   function surname(k){ var w=plain(P[k].n).trim().split(/\s+/); return w[w.length-1]; }
@@ -4568,7 +4568,7 @@ window.__MEMFORM="https://docs.google.com/forms/d/e/1FAIpQLSfRN9OjFWvPsf5DwMrTaE
     var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), n, list=[]; while((n=tw.nextNode())) list.push(n);
     list.forEach(function(t){ if(skip(t)) return; var v=tcText(t.nodeValue,st); if(v!==t.nodeValue) t.nodeValue=v; });
     delete el.__tcRoot; }
-  var SEL='nav button,main section>h2,#notables h2,section>h2:not([style]),h3,.seg,#lines button,#stagemenu,#stage select option,#stagemenupanel button,#wspop h4,#step h4,.stepcard h4,#detail .seg';
+  var SEL='.pgen,nav button,main section>h2,#notables h2,section>h2:not([style]),h3,.seg,#lines button,#stagemenu,#stage select option,#stagemenupanel button,#wspop h4,#step h4,.stepcard h4,#detail .seg';
   function run(root){ (root.querySelectorAll?root:document).querySelectorAll(SEL).forEach(function(el){
       if(el.closest&&el.closest('.dhead,.doc,.dcard,.pdocs,.lb')) return; tcEl(el); }); }
   window.__titleCase=tcText;
