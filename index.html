@@ -715,6 +715,16 @@
   .oqgo{border:0;cursor:pointer}
   .citepg p{font-size:.88rem;line-height:1.55;overflow-wrap:anywhere;max-width:720px}
   .citepg .citecopy{margin-top:4px}
+  .srch{position:relative;max-width:520px;margin:14px auto 4px;text-align:left}
+  #sq{width:100%;box-sizing:border-box;padding:10px 14px;min-height:44px;font:inherit;font-size:1rem;border:1px solid #cfc4b1;border-radius:22px;background:#fff;color:var(--ink)}
+  #sq:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #sres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:250;background:#fffdf8;border:1px solid #d8cfc0;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.14);max-height:min(70vh,520px);overflow-y:auto;padding:6px 0}
+  .srg{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:8px 14px 4px}
+  .sri{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 14px;cursor:pointer;font:inherit;color:var(--ink);min-height:44px}
+  .sri:hover,.sri.on{background:#f1eadc}
+  .srn{display:block;font-size:.95rem}
+  .srs{display:block;font-size:.78rem;color:var(--dim);margin-top:2px}
+  .srnone{padding:12px 14px;color:var(--dim);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -747,6 +757,7 @@ function copyCite(){ var el=document.getElementById('citetext'); if(!el) return;
   <div class="vh-in">
     <div class="kicker">A family history</div>
     <h1>The Westberg &amp; Sober Families</h1>
+    <div class="srch" role="search"><input id="sq" type="search" autocomplete="off" placeholder="Search people, places and records" aria-label="Search people, places and records"><div id="sres" hidden></div></div>
     <div class="sub">Ten generations &middot; Sweden, Norway, Germany, England, Scotland, Ireland and America</div>
   </div>
 </header>
@@ -4610,6 +4621,52 @@ window.__MEMFORM="https://docs.google.com/forms/d/e/1FAIpQLSfRN9OjFWvPsf5DwMrTaE
       a.onclick=go; a.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
+})();
+</script>
+<script>
+(function(){
+  var q=document.getElementById('sq'), out=document.getElementById('sres'); if(!q||!out) return;
+  var tmp=document.createElement('div');
+  function plain(s){ tmp.innerHTML=String(s||''); return tmp.textContent; }
+  function norm(s){ return plain(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u2019']/g,"'"); }
+  var IX=null;
+  function build(){ IX=[];
+    Object.keys(P).forEach(function(k){ var p=P[k]; if(p.gap) return;
+      var al=(p.vitals||[]).filter(function(r){ return /^(names?|called|maiden name|also known as|known as|baptized|born as)$/i.test(plain(r[0])); }).map(function(r){ return plain(r[1]); }).join(' ');
+      IX.push({t:'p',k:k,n:plain(p.n),s:plain(p.rel),key:norm(p.n),alt:norm(al)}); });
+    Object.keys(MAPS).forEach(function(m){ (MAPS[m].pts||[]).forEach(function(pt){ var d=plain(pt.d);
+      IX.push({t:'l',m:m,pt:pt,n:plain(pt.n),s:d.split(/(?<=\.)\s/)[0].slice(0,110),key:norm(pt.n),alt:norm(d)}); }); });
+    DOCS.forEach(function(d){ IX.push({t:'d',d:d,n:plain(d.t),s:plain([d.dt,d.pl].filter(Boolean).join(' \u00b7 ')),key:norm(d.t),alt:norm([d.pl,d.typ,d.dt].join(' '))}); }); }
+  function score(e,ws){ var s=0; for(var i=0;i<ws.length;i++){ var w=ws[i];
+      if(e.key.indexOf(w)===0||e.key.indexOf(' '+w)>=0) s+=3; else if(e.key.indexOf(w)>=0) s+=2; else if(e.alt.indexOf(w)>=0) s+=1; else return 0; }
+    return s; }
+  var cur=[], sel=-1;
+  function run(){ var v=norm(q.value).trim(); if(v.length<2){ out.hidden=true; out.innerHTML=''; return; } if(!IX) build();
+    var ws=v.split(/\s+/), g={p:[],l:[],d:[]};
+    IX.forEach(function(e){ var s=score(e,ws); if(s) g[e.t].push([s,e]); });
+    var lab={p:'People',l:'Places',d:'Records'}, h='', n=0; cur=[];
+    ['p','l','d'].forEach(function(t){ var a=g[t].sort(function(x,y){ return y[0]-x[0]||x[1].n.localeCompare(y[1].n); }).slice(0,t==='p'?8:6);
+      if(!a.length) return; h+='<div class="srg">'+lab[t]+'</div>';
+      a.forEach(function(x){ var e=x[1]; cur.push(e); h+='<button class="sri" data-i="'+(cur.length-1)+'"><span class="srn">'+esc(e.n)+'</span><span class="srs">'+esc(e.s)+'</span></button>'; n++; }); });
+    out.innerHTML=n?h:'<div class="srnone">Nothing on the site matches &ldquo;'+esc(q.value.trim())+'&rdquo;.</div>'; out.hidden=false; sel=-1;
+    out.querySelectorAll('.sri').forEach(function(b){ b.onclick=function(){ pick(cur[+b.dataset.i]); }; }); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function close(){ out.hidden=true; }
+  function pick(e){ close(); q.blur();
+    if(e.t==='p'){ try{ dossier(e.k); }catch(x){ try{ open(e.k); }catch(y){} } return; }
+    if(e.t==='d'){ var b=document.querySelector('nav button[data-t="archive"]'); if(b) b.click();
+      setTimeout(function(){ var dq=document.getElementById('dq'); if(dq){ dq.value=e.n; dq.dispatchEvent(new Event('input',{bubbles:true})); dq.scrollIntoView({block:'center'}); } },60); return; }
+    if(e.t==='l'){ var t=document.querySelector('nav button[data-t="timeline"]'); if(t) t.click();
+      setTimeout(function(){ try{ mapTab(e.m); drawMap(e.m,{mark:e.pt.i}); var svg=document.querySelector('#mapbox svg.map'); if(typeof mapPop==='function') mapPop(svg,e.pt,'');
+        var mb=document.getElementById('mapbox'); if(mb) mb.scrollIntoView({block:'center'}); }catch(x){} },80); } }
+  var tm=null; q.addEventListener('input',function(){ clearTimeout(tm); tm=setTimeout(run,120); });
+  q.addEventListener('focus',function(){ if(q.value.trim().length>1) run(); });
+  q.addEventListener('keydown',function(ev){ var bs=out.querySelectorAll('.sri');
+    if(ev.key==='Escape'){ close(); return; }
+    if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ if(!bs.length) return; ev.preventDefault(); sel=(sel+(ev.key==='ArrowDown'?1:-1)+bs.length)%bs.length;
+      bs.forEach(function(b,i){ b.classList.toggle('on',i===sel); }); bs[sel].scrollIntoView({block:'nearest'}); }
+    if(ev.key==='Enter'){ ev.preventDefault(); if(!IX) run(); var i=sel>=0?sel:0; if(cur[i]) pick(cur[i]); } });
+  document.addEventListener('click',function(ev){ if(!ev.target.closest||!ev.target.closest('.srch')) close(); });
 })();
 </script>
 </body>
