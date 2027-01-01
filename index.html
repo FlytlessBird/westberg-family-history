@@ -3882,7 +3882,12 @@ drawMap('us');
   function popFits(pop){ pop.classList.remove('fits'); const last=pop.lastElementChild; if(!last) return;
     const pb=parseFloat(getComputedStyle(pop).paddingBottom)||0;
     pop.classList.toggle('fits', last.offsetTop+last.offsetHeight+pb<=pop.clientHeight+1); }
-  window.addEventListener('resize',()=>{ if(MODE==='walk'){ fitSheet(); camera(true); } else if(MODE==='map') fitWhole(); });
+  /* v0.114: a resize or a turn of the phone can change the layout from wide to narrow; redraw the
+     whole player when it does, and refit the fixed card height to the new screen either way */
+  window.addEventListener('resize',()=>{ clearTimeout(window.__wsrt); window.__wsrt=setTimeout(()=>{
+    if(MODE==='walk'){ if(isPhone()!==PH){ walkTools(); walkRender(); return; }
+      const p=wspop(); if(p&&p.style.display!=='none'&&JOURNEYS[JL]) popHeight(p,JOURNEYS[JL]);
+      fitSheet(); camera(true); } else if(MODE==='map') fitWhole(); },120); });
 
   function stepBy(n){
     const J=JOURNEYS[JL]; if(!J) return;
@@ -4474,20 +4479,6 @@ const EPICSTORY=[{"id": "westberg", "anchor": ["wfather"], "steps": [{"map": "no
     if(!ph.length) return;
     var box=document.createElement('div'); box.className='phset nl'; box.innerHTML=ph.map(photoFig).join('');
     var after=c.querySelector('.note')||h; after.parentNode.insertBefore(box,after.nextSibling); });
-})();
-</script>
-<script>
-/* temporary diagnostics, shown only with ?wsdebug in the address */
-(function(){ if(location.search.indexOf('wsdebug')<0) return;
-  var d=document.createElement('pre'); d.id='wsdbg'; d.style.cssText='position:fixed;left:0;bottom:0;z-index:99999;background:#fff;color:#000;font:11px monospace;max-width:100vw;white-space:pre-wrap;margin:0;padding:4px;opacity:.9;pointer-events:none';
-  document.body.appendChild(d); var errs=[];
-  window.addEventListener('error',function(e){ errs.push((e.message||'')+' @'+(e.lineno||'')); });
-  setInterval(function(){ var p=document.getElementById('wspop'), m=document.getElementById('wsmap'), st=document.getElementById('stage');
-    var r=p?p.getBoundingClientRect():null, cs=p?getComputedStyle(p):null;
-    d.textContent='phone:'+(st&&st.classList.contains('phone'))+' JL:'+(typeof JL!=='undefined'?JL:'')+' JI:'+(typeof JI!=='undefined'?JI:'')
-      +'\npop:'+(r?[r.left|0,r.top|0,r.width|0,r.height|0].join(','):'none')+' disp:'+(cs?cs.display:'')+' op:'+(cs?cs.opacity:'')+' cls:'+(p?p.className:'')+' h:'+(p?p.style.height:'')
-      +'\nmap:'+(m?m.clientWidth+'x'+m.clientHeight:'')+' vb:'+((document.querySelector('#wsmap svg.map')||{getAttribute:function(){return ''}}).getAttribute('viewBox'))
-      +'\nerr:'+errs.slice(-3).join(' | '); },700);
 })();
 </script>
 </body>
