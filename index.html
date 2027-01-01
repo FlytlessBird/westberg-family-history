@@ -4481,5 +4481,17 @@ const EPICSTORY=[{"id": "westberg", "anchor": ["wfather"], "steps": [{"map": "no
     var after=c.querySelector('.note')||h; after.parentNode.insertBefore(box,after.nextSibling); });
 })();
 </script>
+<script>
+(function(){ if(location.search.indexOf('wsdebug')<0) return;
+  var d=document.createElement('pre'); d.style.cssText='position:fixed;left:0;top:50px;z-index:99999;background:#fff;color:#000;font:11px monospace;max-width:100vw;white-space:pre-wrap;margin:0;padding:4px;opacity:.85;pointer-events:none';
+  document.body.appendChild(d); var errs=[]; window.addEventListener('error',function(e){ errs.push((e.message||'')+' @'+(e.lineno||'')); });
+  setInterval(function(){ var p=document.getElementById('wspop'), m=document.getElementById('wsmap'), st=document.getElementById('stage'), ws=document.getElementById('walkstage');
+    var r=p?p.getBoundingClientRect():null, cs=p?getComputedStyle(p):null, mr=m?m.getBoundingClientRect():null;
+    d.textContent='phone:'+(st&&st.classList.contains('phone'))+' JI:'+(typeof JI!=='undefined'?JI:'')+' ws:'+(ws?ws.className:'')
+      +'\npop:'+(r?[r.left|0,r.top|0,r.width|0,r.height|0].join(','):'none')+' disp:'+(cs?cs.display:'')+' op:'+(cs?cs.opacity:'')+' vis:'+(cs?cs.visibility:'')+' z:'+(cs?cs.zIndex:'')
+      +'\ncls:'+(p?p.className:'')+' st:'+(p?p.getAttribute('style'):'')+' par:'+(p&&p.parentNode?p.parentNode.id||p.parentNode.className:'')
+      +'\nmap:'+(mr?[mr.left|0,mr.top|0,mr.width|0,mr.height|0].join(','):'')+' err:'+errs.slice(-3).join(' | '); },700);
+})();
+</script>
 </body>
 </html>
