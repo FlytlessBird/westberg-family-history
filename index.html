@@ -707,6 +707,12 @@
   #notables .phset.nl{justify-content:flex-start;margin:10px 0 12px}
   #detail .memadd{margin:2px 0 14px;font-size:.92rem}
   #uprightpan{position:absolute;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:var(--paper,#f3efe6);color:var(--ink,#2a2118);font-size:1.1rem;line-height:1.5}
+  #questions .oqtxt,#questions .oqnote{max-width:720px;line-height:1.6}
+  #questions .oqnote{color:var(--dim);font-size:.92rem}
+  .oqlist{margin:6px 0 18px 1.2em;padding:0;line-height:1.7;columns:2 300px;column-gap:32px}
+  .oqlist li{break-inside:avoid;margin:0 0 4px}
+  .oqp{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .oqgo{border:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -726,6 +732,7 @@
   <button data-t="events">Timeline</button>
   <button data-t="notables">Notable Lives</button>
   <button data-t="archive">Documents</button>
+  <button data-t="questions">Open Questions</button>
   <button data-t="family">For Family</button>
 </nav>
 
@@ -798,6 +805,15 @@
   <p class="famgo"><a class="fambtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfRN9OjFWvPsf5DwMrTaEFpGRScnSelg9uvrWOjylFPZv7_Xw/viewform" target="_blank" rel="noopener">Open the form in a new tab</a></p>
   <div class="famform"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfRN9OjFWvPsf5DwMrTaEFpGRScnSelg9uvrWOjylFPZv7_Xw/viewform?embedded=true" title="Westberg Family History - Family Form" loading="lazy" referrerpolicy="no-referrer">Loading&hellip;</iframe></div>
   <p class="famalt">The box above shows the start of the form, or Google&rsquo;s sign-in. Either way, the form itself opens in a new tab.</p>
+</section>
+
+<!-- ======================= OPEN QUESTIONS ======================= -->
+<section id="questions">
+  <h2>Open Questions</h2>
+  <p class="lede">What the records have not yet settled. The tree reaches back ten generations, but some places in it are still empty, and some names rest only on family trees that others have posted online.</p>
+  <div class="oqtxt"><p>A family Bible, a letter, an old photograph with a name on the back, or a story remembered can answer what an archive cannot. Anything that bears on one of these questions can be shared through the family form.</p>
+  <p><button class="fambtn oqgo" data-go="family">Share Something on the Family Form</button></p></div>
+  <div id="oqbody"></div>
 </section>
 
 <!-- ======================= PEOPLE ======================= -->
@@ -4537,6 +4553,34 @@ window.__MEMFORM="https://docs.google.com/forms/d/e/1FAIpQLSfRN9OjFWvPsf5DwMrTaE
   window.addEventListener('resize',sync);
   function watch(){ var s=st(); if(!s) return; new MutationObserver(function(){ if(s.classList.contains('on')) lock(); sync(); }).observe(s,{attributes:true,attributeFilter:['class']}); sync(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',watch); else watch();
+})();
+</script>
+<script>
+(function(){
+  function nm(k){ return '<a class="oqp" role="button" tabindex="0" data-k="'+k+'">'+P[k].n.split(', n\u00e9e ')[0].split(', n&eacute;e ')[0]+'</a>'; }
+  function whose(rel){ var m=/\(([^)]*)\)/.exec(rel||''); return m?m[1]:''; }
+  function build(){
+    var body=document.getElementById('oqbody'); if(!body||typeof P==='undefined') return;
+    var kids={}; if(typeof TREE!=='undefined') Object.keys(TREE).forEach(function(c){ (TREE[c].par||[]).forEach(function(q){ if(q&&P[q]&&P[q].gap&&P[c]&&!P[c].gap) kids[q]=c; }); });
+    var gaps={}, order=[];
+    Object.keys(P).forEach(function(k){ var p=P[k]; if(!p.gap) return; var c=kids[k]; var key=c||('?'+k);
+      if(!gaps[key]){ gaps[key]={c:c,who:[],gen:p.gen,rel:p.rel}; order.push(key); }
+      gaps[key].who.push(/grandmother|mother/.test(p.rel)?'mother':'father'); });
+    order.sort(function(a,b){ return gaps[a].gen-gaps[b].gen || (P[gaps[a].c]||{n:''}).n.localeCompare((P[gaps[b].c]||{n:''}).n); });
+    var h='<h3>Ancestors Not Yet Named</h3><p class="oqnote">Each of these places on the tree is shown as a red card. No record found so far names the person who fills it.</p><ul class="oqlist">';
+    order.forEach(function(key){ var g=gaps[key], w=g.who.indexOf('father')>=0&&g.who.indexOf('mother')>=0?'father and mother':g.who[0];
+      h+='<li>'+(g.c?nm(g.c)+'&rsquo;s '+w:whose(g.rel))+'</li>'; });
+    h+='</ul>';
+    var rep=Object.keys(P).filter(function(k){ return P[k].conf==='Reported'; }).sort(function(a,b){ return P[a].gen-P[b].gen||P[a].n.localeCompare(P[b].n); });
+    if(rep.length){ h+='<h3>Known Only from Shared Family Trees</h3><p class="oqnote">These people appear in family trees that others have published, and the tree labels them Reported. No record has yet been found that names them. A document that does would settle each one.</p><ul class="oqlist">';
+      rep.forEach(function(k){ var w=whose(P[k].rel); h+='<li>'+nm(k)+(w?', '+w:'')+'</li>'; }); h+='</ul>'; }
+    var op=[]; Object.keys(P).forEach(function(k){ (P[k].vitals||[]).forEach(function(r){ if(/^open$/i.test(r[0])) op.push([k,r[1]]); }); });
+    if(op.length){ h+='<h3>Other Questions</h3><ul class="oqlist">'; op.forEach(function(x){ h+='<li>'+nm(x[0])+': '+x[1]+(/[.!?\u201d)]\s*$/.test(x[1])?'':'.')+'</li>'; }); h+='</ul>'; }
+    body.innerHTML=h;
+    body.querySelectorAll('.oqp').forEach(function(a){ function go(){ open(a.dataset.k); }
+      a.onclick=go; a.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
 })();
 </script>
 </body>
