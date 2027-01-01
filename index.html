@@ -713,9 +713,36 @@
   .oqlist li{break-inside:avoid;margin:0 0 4px}
   .oqp{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .oqgo{border:0;cursor:pointer}
+  .citepg p{font-size:.88rem;line-height:1.55;overflow-wrap:anywhere;max-width:720px}
+  .citepg .citecopy{margin-top:4px}
 </style>
 </head>
 <body>
+<script>
+var EEMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function eeCite(d){
+  var c=(d.cite||'').trim(), u=d.url||'', dt='';
+  var m=/[,;.]?\s*\(?\b(?:read|consulted|searched|viewed|accessed|captured)\b[^()]*?(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})\)?\.?\s*$/i.exec(c);
+  if(m){ dt=m[1]; c=c.slice(0,m.index); }
+  c=c.replace(/[\s,;.]+$/,'');
+  if(!u) return c+(dt?' (accessed '+dt+')':'')+'.';
+  var tail=u.replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop();
+  var has=tail&&tail.length>5&&c.indexOf(tail)>=0;
+  return c+(has?'':' ('+u+(dt?' : accessed '+dt:'')+')')+(has&&dt?' (accessed '+dt+')':'')+'.';
+}
+function pageCite(k){
+  var t=new Date(), day=t.getDate()+' '+EEMON[t.getMonth()]+' '+t.getFullYear();
+  var nm=(P[k].n||'').replace(/&amp;/g,'&');
+  return 'B. Westberg, compiler, &ldquo;'+P[k].n+',&rdquo; <em>The Westberg &amp; Sober Family History</em> (https://westbergfamilyhistory.com/#p='+k+' : accessed '+day+').';
+}
+function copyCite(){ var el=document.getElementById('citetext'); if(!el) return; var s=el.textContent;
+  try{ navigator.clipboard.writeText(s).then(function(){ var b=document.querySelector('.citecopy'); if(b){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy the citation'; },1800); } }); }catch(e){} }
+(function(){
+  function fromHash(){ var m=/^#p=([A-Za-z0-9_]+)$/.exec(location.hash||''); if(m&&typeof P!=='undefined'&&P[m[1]]&&!P[m[1]].gap){ try{ dossier(m[1]); }catch(e){} } }
+  window.addEventListener('hashchange',fromHash);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(fromHash,0); }); else setTimeout(fromHash,0);
+})();
+</script>
 <header class="vh">
   <div class="vh-in">
     <div class="kicker">A family history</div>
@@ -2903,7 +2930,7 @@ function archCard(d){
       +'<div class="meta">'+d.dt+' &middot; '+d.typ+' &middot; '+d.pl+'</div>'
       +'<p>'+d.cap+'</p>'
       +'<div class="tags">'+people+'</div>'
-      +'<div class="cite">'+d.cite+'</div>'
+      +'<div class="cite">'+eeCite(d)+'</div>'
       +(d.url?'<div class="btnrow" style="margin:12px 0 0"><a class="btn" href="'+d.url+'" target="_blank" rel="noopener">View the original record <span class="ar">&rarr;</span></a></div>':'')
       +'</div></div>';
   
@@ -3041,6 +3068,8 @@ function dossier(k){
     const c=t==='Record'?'rec':(t==='Inference'?'inf':'');
     h+='<div class="ev"><b class="'+c+'">'+t+'</b>'+b+'</div>';
   });
+  if(!p.gap&&p.cls!=='living') h+='<div class="citepg"><div class="seg">Cite This Page</div><p id="citetext">'+pageCite(k)+'</p>'
+    +'<button class="btn citecopy" onclick="copyCite()">Copy the citation</button></div>';
   h+='<div class="btnrow" style="margin-top:26px">'
     +'<button class="btn" onclick="backToTree()"><span class="ar">&larr;</span> Back</button>'
     +'<button class="btn" onclick="archiveFor(\''+k+'\')">Find in Documents</button></div>';
