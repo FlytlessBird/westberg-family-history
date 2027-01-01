@@ -4567,7 +4567,7 @@ window.__MEMFORM="https://docs.google.com/forms/d/e/1FAIpQLSfRN9OjFWvPsf5DwMrTaE
     var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), n, list=[]; while((n=tw.nextNode())) list.push(n);
     list.forEach(function(t){ if(skip(t)) return; var v=tcText(t.nodeValue,st); if(v!==t.nodeValue) t.nodeValue=v; });
     delete el.__tcRoot; }
-  var SEL='nav button,main section>h2,#notables h2,section>h2:not([style]),h3,.seg,#lines button,#stage .sbtn,#stage select option,#stagemenupanel button,#wspop h4,#step h4,.stepcard h4,#detail .seg';
+  var SEL='nav button,main section>h2,#notables h2,section>h2:not([style]),h3,.seg,#lines button,#stagemenu,#stage select option,#stagemenupanel button,#wspop h4,#step h4,.stepcard h4,#detail .seg';
   function run(root){ (root.querySelectorAll?root:document).querySelectorAll(SEL).forEach(function(el){
       if(el.closest&&el.closest('.dhead,.doc,.dcard,.pdocs,.lb')) return; tcEl(el); }); }
   window.__titleCase=tcText;
