@@ -1,0 +1,20 @@
+# Working files stay out of the public site
+*.removed-*.txt
+removed-*.txt
+*-unredacted*
+*.orig.html
+unredacted/
+editor/
+qa/
+research/
+narration/
+standards/
+archive/
+.task-notes/
+node_modules/
+__pycache__/
+*.py
+*.js
+!/docimg/**
+.DS_Store
+Thumbs.db

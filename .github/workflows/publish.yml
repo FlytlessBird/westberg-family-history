@@ -1,0 +1,43 @@
+# Publishes the site automatically (B, 29 Dec 2026: "I'd like it to be automatic").
+# When Claude pushes a new version to any claude/ branch, this merges that branch
+# into main and then asks the Pages workflow to rebuild the live site from main.
+# It does nothing until this file is on main, so merging it is B's one sign-off.
+name: Publish Claude's updates to main
+on:
+  push:
+    branches: ['claude/**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publish-main
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Stay switched off until this workflow is on main
+        id: armed
+        run: |
+          if git cat-file -e origin/main:.github/workflows/publish.yml 2>/dev/null; then
+            echo "on=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish.yml is not on main yet, so nothing is published."
+            echo "on=no" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Merge the branch into main
+        if: steps.armed.outputs.on == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B main origin/main
+          git merge --no-edit "origin/${GITHUB_REF_NAME}"
+          git push origin main
+      - name: Rebuild the live site
+        if: steps.armed.outputs.on == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
