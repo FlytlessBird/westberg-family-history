@@ -3050,7 +3050,7 @@ function dossier(k){
     +'<p style="margin:8px 0 0">'+pillOf(p)+'</p></div>'
     +'<button class="btn" onclick="backToTree()"><span class="ar">&larr;</span> Back</button></div>';
   if(p.bio) h+='<div class="seg">Biography</div><div class="bio">'+p.bio+'</div>';
-  else if(p.note) h+='<div class="bio"><p>'+p.note+'</p></div>';
+  else if(p.sh||p.note) h+='<div class="seg">Biography</div><div class="bio">'+[].concat(p.sh||[]).map(t=>'<p>'+t+'</p>').join('')+(p.note?'<p>'+p.note+'</p>':'')+'</div>';
   /* v0.110: Family memories, quoted word for word from the For Family form and credited;
      family recollection, never counted as proof */
   if(p.mem&&p.mem.length){
