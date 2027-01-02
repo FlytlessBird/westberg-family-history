@@ -2,7 +2,7 @@
 1 SOUR WESTBERG_FAMILY_HISTORY
 2 NAME The Westberg & Sober Family History
 1 DEST ANY
-1 DATE 01 JAN 2027
+1 DATE 02 JAN 2027
 1 SUBM @U1@
 1 FILE westberg-sober-family.ged
 1 GEDC
@@ -228,7 +228,7 @@
 1 DEAT
 2 DATE MAY 1983
 2 NOTE May 1983; buried at Elmwood Cemetery, Fruita, Mesa County, as Clara Kovene
-1 NOTE Her own family gave her back the rest: Klotz, then Sober, then Kovene — and one federal file carries all three.
+1 NOTE B. Westberg’s family knew her by three surnames, Klotz, then Sober, then Kovene, and one federal file, her Social Security record, carries all three.
 2 CONT She was born Claribel Klotz on 1 March 1926 at Grand Junction, Mesa County, Colorado, the daughter of Fritz Klotz and Florence Sparks.
 2 CONT She married Judson Sober and kept house at Grand Junction in 1950, where they had five sons. The marriage ended before 1965, when Judson married again, and she remarried too — her family puts it a
 2 CONC t a later date.
@@ -509,9 +509,8 @@
 2 CONT Whatever took him to Colorado, he stayed. In April 1950 he was a kitchen helper at the Veterans’ Hospital in Grand Junction, a forty-hour government job, with Clara, who was then twenty-four and Color
 2 CONC ado-born.
 2 CONT He and Clara raised five sons — Gary R., L. Sober, D. Sober, R. Sober and R. Sober — the younger ones at Grand Junction.
-2 CONT He married Doris Jeanette Odell in 1965, and Clara died of cancer about 22 May 1983, so the first marriage had most likely ended in divorce rather than in her death. That is why Clara has been so har
-2 CONC d to find. He died on 22 August 1998, aged seventy-four, and lies at Fort Logan National Cemetery in Denver under a stone reading PVT · US Army · World War II · Forever in our hearts. Doris lies in th
-2 CONC e same plot.
+2 CONT He married Doris Jeanette Odell in 1965. Clara lived until about 22 May 1983, so the first marriage had most likely ended in divorce rather than in her death. He died on 22 August 1998, aged seventy-f
+2 CONC our, and lies at Fort Logan National Cemetery in Denver under a stone reading PVT · US Army · World War II · Forever in our hearts. Doris lies in the same plot.
 1 SOUR @S1@
 2 QUAY 3
 1 SOUR @S2@
@@ -761,7 +760,7 @@
 2 DATE 23 DEC 1990
 2 NOTE 23 December 1990, Thurston County, Washington, aged 83
 1 NOTE He was born at Grand Forks, North Dakota, on 6 October 1907, and his middle name is his mother’s maiden name.
-2 CONT He was four years old when his father died. Gustave Westberg went in September 1912 after two years of diabetes, leaving a widow and one son, and Fred was raised by Mathilda alone.
+2 CONT He was four years old when his father died. Gustav Westberg died in September 1912 after two years of diabetes, leaving a widow and one son, and Fred was raised by Mathilda alone.
 2 CONT By 1939 he was teaching. He took out a license at Yakima on 7 June that year and married Doris E. Nelson at Ellensburg on 10 June 1939; the witnesses were Irvin E. Lisle and Thelma Nelson. An earlie
 2 CONC r marriage had ended in divorce two months before. When he registered for the draft in October 1940 he was teaching at the senior high school in Yakima and living at 711½ South 31st Avenue. He named h
 2 CONC is father-in-law, Edwin Nelson of Ellensburg, as his contact, and he stood six foot one.
@@ -844,7 +843,8 @@
 2 NOTE 27 December 1999, Whitman Hospital and Medical Center, Colfax, Washington, aged 87
 1 NOTE He was born at Naches, Yakima County, Washington, on 19 December 1912, the son of George R. Shafer and Eunice Mason, and he was a valley boy all along.
 2 CONT At twenty-one he was working as a baker in Naches, and on 13 August 1934 he married Phyllis Scott there before A. M. Otto, Justice of the Peace.
-2 CONT a third child, Charles Stephen, lived from 1943 to 1945. Later they came home to Washington.
+2 CONT The couple went south to the San Francisco Bay, where their son Harold Scott was born in 1936 and their daughter S. Westberg a few years later. A third child, Charles Stephen, lived from 1943 to 1945
+2 CONC . Later they came home to Washington.
 2 CONT He died at Whitman Hospital and Medical Center, Colfax, on 27 December 1999, aged eighty-seven. The obituary the Moscow-Pullman Daily News printed the next day still calls him a baker, and names his d
 2 CONC aughter as S. Westberg.
 1 SOUR @S6@
@@ -913,9 +913,9 @@
 1 DEAT
 2 DATE 19 APR 1987
 2 NOTE 19 April 1987, Benton County, Washington, aged 50
-1 NOTE S. Westberg’s elder brother, and a person this family has never spoken of. Born in Alameda County on 2 December 1936 and given his mother’s maiden name, Scott, as his middle name. He died on 19 Apri
-2 CONC l 1987 at Kadlec Medical Center in Richland, aged 50 — an engineer in the nuclear industry, living in Richland, married to D. Dooley, and a veteran. He had settled in the same three towns his sister d
-2 CONC id. His death certificate is the document that named both of their parents.
+1 NOTE S. Westberg’s elder brother. Born in Alameda County on 2 December 1936 and given his mother’s maiden name, Scott, as his middle name. He died on 19 April 1987 at Kadlec Medical Center in Richland, age
+2 CONC d 50 — an engineer in the nuclear industry, living in Richland, married to D. Dooley, and a veteran. He had settled in the same three towns his sister did. His death certificate is the document that n
+2 CONC amed both of their parents.
 1 SOUR @S8@
 2 QUAY 3
 1 SOUR @S26@
@@ -1307,7 +1307,7 @@
 2 DATE 15 FEB 1913
 2 NOTE 15 February 1913, the day of her funeral; Memorial Park North, Grand Forks: Old Addition, Block 112, Lot 4, Grave 2
 1 NOTE Anna Westberg’s mother. She came over from Sweden in 1903, at seventy-seven, brought by her son Oscar, and lived her last ten years in Anna’s farmhouse south of Grand Forks. She died there in Februar
-2 CONC y 1913 at eighty-eight, and she is buried in the same lot as her grandson Gustave.
+2 CONC y 1913 at eighty-eight, and she is buried in the same lot as her grandson Gustav.
 1 SOUR @S9@
 2 QUAY 3
 1 SOUR @S10@
@@ -1496,10 +1496,10 @@
 1 NOTE Confidence: Proven
 1 BURI
 2 NOTE Memorial Park North, Grand Forks: Old Addition, Block 112, Lot 4, Grave 4
-1 NOTE He was born in Dakota Territory in July 1883, the youngest of three sons born to Swedish parents in the space of three years. Carl came in April 1881, Oscar in April 1882, Gustave the summer after tha
-2 CONC t, and his is the only one of the three lines this tree follows.
-2 CONT His father drops out of the record while the boys were small. By about 1890 his mother Anna had married again, to Jacob Johnson, and in the 1900 census Gustave and his brothers are entered on a farm s
-2 CONC outh of Grand Forks under their stepfather’s surname.
+1 NOTE He was born in Dakota Territory in July 1883, the youngest of three sons born to Swedish parents in the space of three years. Carl came in April 1881, Oscar in April 1882, Gustav the summer after that
+2 CONC , and his is the only one of the three lines this tree follows.
+2 CONT His father drops out of the record while the boys were small. By about 1890 his mother Anna had married again, to Jacob Johnson, and in the 1900 census Gustav and his brothers are entered on a farm so
+2 CONC uth of Grand Forks under their stepfather’s surname.
 2 CONT He married Mathilda Holt in Grand Forks County on 2 August 1905. Their only child, Frederick Holt Westberg, was born at Grand Forks on 6 October 1907, and the middle name is his mother’s maiden name
 2 CONC . It went on to Fred’s own son. In 1910 the household was in Ward 7 of Grand Forks: Gust, working as a clerk; Matilda; Fredrick, aged two; and two of her brothers, Henry and Edwin Holt, lodging with t
 2 CONC hem.
@@ -3935,7 +3935,7 @@
 1 NOTE Confidence: Proven
 1 BIRT
 2 DATE NOV 1875
-2 NOTE November 1875, Nebraska — read from the page itself on 21 December; an earlier reading of the index gave March
+2 NOTE November 1875, Nebraska (the census page; the index reads March)
 1 DEAT
 2 DATE 13 JAN 1958
 2 NOTE 13 January 1958; buried Grand Island Cemetery, beside George
@@ -4382,7 +4382,9 @@
 1 SOUR @S152@
 2 QUAY 3
 0 @I242@ INDI
-1 NAME Delores /Dickens/
+1 NAME Delores /Guseman/
+1 NAME Delores /Dicken/
+2 TYPE birth
 1 SEX F
 1 FAMS @F37@
 1 FAMC @F118@
@@ -4397,7 +4399,8 @@
 1 BURI
 2 NOTE Forest Rose Cemetery, Lancaster, Fairfield County — the stone reads Deloris E. Dickens Guseman
 1 NOTE She was born at Floodwood, Ohio, on 27 December 1902, the daughter of William Porter Dicken (1877–1959) and Mary Evelyn Briley (1876–1962). Her 1922 marriage application names them both.
-2 CONT Four records call her Delores and one calls her Dorothy; the four win. Her stone at Lancaster spells her Deloris.
+2 CONT Four records call her Delores and one calls her Dorothy; the four win. Her stone at Lancaster spells her Deloris, and gives her surname as Dickens, the spelling of her later records; her father’s fami
+2 CONC ly wrote Dicken.
 2 CONT She married Elmer at Athens Township in March 1922 and kept a house that held at least eight children between 1930 and 1950. She died at Marion in September 1985 and is buried at Forest Rose Cemetery
 2 CONC , Lancaster.
 1 SOUR @S75@
@@ -5205,7 +5208,7 @@
 1 TEXT Minnesota, Deaths, 1887–2001, index; Oscar Westberg, 27 March 1938, certificate 6900. FamilySearch, ark:/61903/1:1:ZCYS-12W2 (consulted 20 December 2026).
 1 NOTE https://www.familysearch.org/ark:/61903/1:1:ZCYS-12W2
 0 @S45@ SOUR
-1 TITL Gustave Westberg in the Lutheran death register index (18 September 1912)
+1 TITL Gustav Westberg in the Lutheran death register index (18 September 1912)
 1 PUBL ELCA Archives, via Ancestry and FamilySearch
 1 TEXT United States, Evangelical Lutheran Church in America records, ca. 1800–1900, index; Gurtar V Westberg, death 18 September 1912, Grand Forks; digital folder 41742_314232. FamilySearch, ark:/61903/1:1:
 2 CONC QVNK-X5X7 (consulted 20 December 2026).
